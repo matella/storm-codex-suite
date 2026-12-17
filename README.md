@@ -35,8 +35,9 @@ docker compose --profile uploader up -d
 It backfills your existing replays, then watches for new games. Stats fill in as replays upload —
 before that, "0 heroes" is normal.
 
-> **Server on a different machine?** Set `UPLOADER_SERVER_URL=http://<server-ip>:5102` and run the
-> uploader on the gaming PC. Under Docker Desktop, allow file sharing for the drive holding the replays.
+> **Server on a different machine?** Set `UPLOADER_SERVER_URL=http://<server-ip>:5102` and run
+> `docker compose --profile uploader up -d uploader` on the gaming PC (so it does not start `postgres`
+> or `storm-codex` locally). Under Docker Desktop, allow file sharing for the drive holding the replays.
 
 ### 4. OBS overlays (optional)
 Add **Browser Sources** (1920×1080, transparent background):
@@ -50,7 +51,7 @@ Add **Browser Sources** (1920×1080, transparent background):
 | `postgres` | single shared DB |
 | `uploader` (optional) | headless replay uploader (Docker) |
 
-Current Storm Codex images use the schema-v1 releases from [HotsPatchNotes](https://github.com/matella/HeroesOfTheStormPatchNotes). The server uses that source by default and checks for updates every 24 hours. The `REFERENTIAL_URL` entry in this repository's Compose file and sample env is legacy; current images ignore it. To override the source, add `REFDATA_URL` to the `storm-codex` service environment in a Compose override. See the [Storm Codex operations guide](https://github.com/matella/storm-codex/blob/main/docs/spec/09-operations.md).
+Current Storm Codex images use the schema-v1 releases from [HotsPatchNotes](https://github.com/matella/HeroesOfTheStormPatchNotes). The server uses that source by default and checks for updates every 24 hours. To override the source, set `REFDATA_URL` in `.env` (empty by default). See the [Storm Codex operations guide](https://github.com/matella/storm-codex/blob/main/docs/spec/09-operations.md).
 
 ## Backups
 

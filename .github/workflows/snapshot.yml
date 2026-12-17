@@ -19,7 +19,19 @@ jobs:
       - name: Run HotsPatchNotes API
         run: |
           docker run -d --name hpn -p 5001:8080 ghcr.io/matella/hotspatchnotes-api:latest
-          for i in $(seq 1 60); do curl -fsS http://localhost:5001/api/heroes >/dev/null 2>&1 && break; sleep 3; done
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:5001/api/heroes >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 3
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "HotsPatchNotes API did not become ready within timeout" >&2
+            docker logs hpn || true
+            exit 1
+          fi
       - name: Build snapshot
         run: |
           HPN_URL=http://localhost:5001 ./scripts/make-snapshot.sh ./snapshot

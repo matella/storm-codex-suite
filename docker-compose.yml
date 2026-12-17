@@ -34,8 +34,8 @@ services:
       RAW_CACHE_DIR: /data/raw-cache
       # vide = mode ouvert (local) ; définir pour exiger un Bearer admin
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
-      # référentiel (héros/talents/patches + images) : snapshot publié → autonome, sans HotsPatchNotes live
-      REFERENTIAL_URL: ${REFERENTIAL_URL:-https://github.com/matella/storm-codex-suite/releases/latest/download/referential.tar.gz}
+      # référentiel (héros/talents/patches + images) : vide = source schéma v1 par défaut (HotsPatchNotes)
+      REFDATA_URL: ${REFDATA_URL:-}
       # notif nouveau patch (optionnel) : Discord / ntfy / endpoint générique
       PATCH_WEBHOOK_URL: ${PATCH_WEBHOOK_URL:-}
     ports:

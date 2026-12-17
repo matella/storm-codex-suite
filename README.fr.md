@@ -37,7 +37,8 @@ Il rattrape tes replays existants (backfill), puis surveille les nouvelles parti
 remplissent au fil des uploads — avant ça, « 0 héros » est normal.
 
 > **Serveur sur une autre machine ?** Mets `UPLOADER_SERVER_URL=http://<ip-du-serveur>:5102` et lance
-> l'uploader sur le PC de jeu. Sous Docker Desktop, autorise le partage du disque contenant les replays.
+> `docker compose --profile uploader up -d uploader` sur le PC de jeu (pour ne pas démarrer
+> `postgres` ni `storm-codex` en local). Sous Docker Desktop, autorise le partage du disque contenant les replays.
 
 ### 4. Overlays OBS (optionnel)
 Ajoute des **Browser Sources** (1920×1080, fond transparent) :
@@ -51,7 +52,7 @@ Ajoute des **Browser Sources** (1920×1080, fond transparent) :
 | `postgres` | base de données unique |
 | `uploader` (optionnel) | uploader de replays headless (Docker) |
 
-Les images Storm Codex actuelles utilisent le référentiel au format v1 publié par [HotsPatchNotes](https://github.com/matella/HeroesOfTheStormPatchNotes). Le serveur utilise cette source par défaut et vérifie les mises à jour toutes les 24 heures. L’entrée `REFERENTIAL_URL` dans le fichier Compose et l’exemple `.env` est héritée de l’ancienne version : les images actuelles l’ignorent. Pour changer de source, ajoute `REFDATA_URL` à l’environnement du service `storm-codex` dans un fichier de surcharge Compose. Voir le [guide d’exploitation](https://github.com/matella/storm-codex/blob/main/docs/spec/09-operations.md).
+Les images Storm Codex actuelles utilisent le référentiel au format v1 publié par [HotsPatchNotes](https://github.com/matella/HeroesOfTheStormPatchNotes). Le serveur utilise cette source par défaut et vérifie les mises à jour toutes les 24 heures. Pour changer de source, renseigne `REFDATA_URL` dans `.env` (vide par défaut). Voir le [guide d’exploitation](https://github.com/matella/storm-codex/blob/main/docs/spec/09-operations.md).
 
 ## Sauvegardes
 
